@@ -157,9 +157,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    }));
 
    // 10. Dynamic skin pages
+   // Must emit the same clean display-name slugs that generateStaticParams builds.
+   // UUID URLs are not statically generated (dynamicParams = false) and would 301/404.
    const skinSlugs = await fetchSlugs<{ uuid: string; displayName: string }>(
      "https://valorant-api.com/v1/weapons/skins",
-     s => s.displayName.toLowerCase() !== "none" ? s.uuid : ""
+     s => {
+       const name = s.displayName.toLowerCase();
+       if (name === "none" || name.startsWith("standard")) return "";
+       if (s.displayName === "Random Favorite Skin") return "";
+       return slugify(s.displayName);
+     }
    );
    const skinRoutes: MetadataRoute.Sitemap = skinSlugs.map(slug => ({
      url:             `${base}/skins/${slug}`,

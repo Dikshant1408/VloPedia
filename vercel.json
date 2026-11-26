@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-
   "redirects": [
     {
       "source": "/agents/reyna-devour",
@@ -7125,6 +7124,161 @@
     {
       "source": "/skins/987e847d-47d2-6ab3-2369-0497b6c39a7e",
       "destination": "/skins/kogitsune",
+      "permanent": true
+    },
+    {
+      "source": "/skins/e902ec2b-4491-c455-ab88-3799dd7c8f93",
+      "destination": "/skins/popmonz-odin",
+      "permanent": true
+    },
+    {
+      "source": "/skins/9450a84c-4fc5-8df6-9d04-328d11d7d979",
+      "destination": "/skins/galleria-odin",
+      "permanent": true
+    },
+    {
+      "source": "/skins/f916ef5b-4bcd-9078-441d-efbcfb3d82e0",
+      "destination": "/skins/keepsake-odin",
+      "permanent": true
+    },
+    {
+      "source": "/skins/2b7a1b00-48a0-8bfd-f2ec-ce95e5e78bdb",
+      "destination": "/skins/galleria-vandal",
+      "permanent": true
+    },
+    {
+      "source": "/skins/9e7e9007-4945-a414-d5b3-eabbb551be0e",
+      "destination": "/skins/snowfall-vandal",
+      "permanent": true
+    },
+    {
+      "source": "/skins/3a592896-4f22-88af-903e-97ba6801ef87",
+      "destination": "/skins/datalink-warden",
+      "permanent": true
+    },
+    {
+      "source": "/skins/7a6c65d8-4439-cf7b-1138-e2883f53bff8",
+      "destination": "/skins/galleria-warden",
+      "permanent": true
+    },
+    {
+      "source": "/skins/c9806a07-45e9-3781-48f6-4c81bd2f96c9",
+      "destination": "/skins/datalink-bulldog",
+      "permanent": true
+    },
+    {
+      "source": "/skins/7b17cfbb-4d50-4908-9da5-18afb3a63d8a",
+      "destination": "/skins/champions-2026-phantom",
+      "permanent": true
+    },
+    {
+      "source": "/skins/d3e1c6cb-46d7-0531-9d13-1595cb15e824",
+      "destination": "/skins/popmonz-phantom",
+      "permanent": true
+    },
+    {
+      "source": "/skins/72900d7d-4664-82bf-9759-e08f083931cb",
+      "destination": "/skins/solarium-phantom",
+      "permanent": true
+    },
+    {
+      "source": "/skins/fca2507d-4c32-3f23-b4dd-2682009e018f",
+      "destination": "/skins/datalink-judge",
+      "permanent": true
+    },
+    {
+      "source": "/skins/b0f4c51b-4655-cb16-a6f0-d0b38c0ab45b",
+      "destination": "/skins/galleria-judge",
+      "permanent": true
+    },
+    {
+      "source": "/skins/3ad9e695-4fd2-0937-2894-84bdb2798294",
+      "destination": "/skins/galleria-frenzy",
+      "permanent": true
+    },
+    {
+      "source": "/skins/36082abe-4266-5cbf-75f4-89b8218048f1",
+      "destination": "/skins/brainwaves-bandit",
+      "permanent": true
+    },
+    {
+      "source": "/skins/4151bc9a-4a12-20a7-086d-959b338011d9",
+      "destination": "/skins/solarium-bandit",
+      "permanent": true
+    },
+    {
+      "source": "/skins/19a38b38-47e0-c122-9094-8d9acde98e85",
+      "destination": "/skins/snowfall-bandit",
+      "permanent": true
+    },
+    {
+      "source": "/skins/84a2ba5e-4648-1d90-8a73-81a06f4b597b",
+      "destination": "/skins/datalink-ghost",
+      "permanent": true
+    },
+    {
+      "source": "/skins/36d06b49-4b91-25b2-378e-5cac8e2cc9f8",
+      "destination": "/skins/popmonz-sheriff",
+      "permanent": true
+    },
+    {
+      "source": "/skins/7d57e0ec-420c-0120-5ff6-84b40dfefe04",
+      "destination": "/skins/keepsake-shorty",
+      "permanent": true
+    },
+    {
+      "source": "/skins/1909cfd3-4229-1943-2db0-d489366a4652",
+      "destination": "/skins/galleria-operator",
+      "permanent": true
+    },
+    {
+      "source": "/skins/56209bb0-49ed-1ef4-b41d-5e8ec3321b31",
+      "destination": "/skins/keepsake-operator",
+      "permanent": true
+    },
+    {
+      "source": "/skins/f4eaad15-4fb4-a91b-f8a1-deb0caa3cece",
+      "destination": "/skins/keepsake-guardian",
+      "permanent": true
+    },
+    {
+      "source": "/skins/3abd59e8-43ae-d32f-c150-3f84a8e6d27b",
+      "destination": "/skins/snowfall-marshal",
+      "permanent": true
+    },
+    {
+      "source": "/skins/a73ad7c1-4d06-5144-b5cc-508da8684668",
+      "destination": "/skins/solarium-spectre",
+      "permanent": true
+    },
+    {
+      "source": "/skins/59ad51a9-4552-7e6c-d0f1-d6a7ca9a499c",
+      "destination": "/skins/snowfall-spectre",
+      "permanent": true
+    },
+    {
+      "source": "/skins/b1669f9e-4c41-2c5a-59b1-5eb558a670fa",
+      "destination": "/skins/popmonz-stinger",
+      "permanent": true
+    },
+    {
+      "source": "/skins/f401b55f-4b7d-c7a5-d698-a5ab0a54df39",
+      "destination": "/skins/champions-2026-fan",
+      "permanent": true
+    },
+    {
+      "source": "/skins/ada54272-4af9-7ead-6463-1789b4f7e9e4",
+      "destination": "/skins/popmonz-knife",
+      "permanent": true
+    },
+    {
+      "source": "/skins/afe4c665-4352-52ee-b77c-f29fd008ad11",
+      "destination": "/skins/solarium-hammer",
+      "permanent": true
+    },
+    {
+      "source": "/skins/6e8cdb91-47e8-079f-23cf-bd81bc1ec6e1",
+      "destination": "/skins/snowfall-axe",
       "permanent": true
     }
   ],

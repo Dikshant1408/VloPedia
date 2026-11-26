@@ -158,6 +158,10 @@ export async function generateStaticParams() {
     if (s.displayName.toLowerCase().startsWith("standard")) {
       continue;
     }
+    // "Random Favorite Skin" is a storefront UI entry, not a real cosmetic.
+    if (s.displayName === "Random Favorite Skin") {
+      continue;
+    }
     const cleanSlug = slugify(s.displayName);
     if (cleanSlug) {
       params.push({ slug: cleanSlug });
