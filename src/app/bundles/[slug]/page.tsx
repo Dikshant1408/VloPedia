@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BundleWishlistButton } from "./bundle-wishlist-button";
 import type { ValorantBundle, ValorantSkin } from "@/lib/valorant-types";
 import { CONTENT_TIER_MAP } from "@/lib/valorant-types";
+import { resolveBundleItems, isBundlePopulated, DEFAULT_SKIN_PRICE } from "@/lib/bundle-items";
 import { siteConfig } from "@/lib/site";
 
 function slugify(text: string): string {
@@ -95,63 +96,22 @@ async function getBundleItems(bundleName: string): Promise<BundleItemsPayload> {
     spraysCache
   ]);
 
-  const cleanName = bundleName.replace(/(Signature|Capsule|Bundle|Collection|\/\/)/gi, "").trim();
-  const vctMatch = bundleName.match(/VCT(?:25|26)?\s*x\s*([A-Za-z0-9]+)/i);
-  const teamTag = vctMatch ? vctMatch[1].toLowerCase() : null;
-
-  const matchFn = (itemTitle: string) => {
-    const t = itemTitle.toLowerCase();
-    if (teamTag) {
-      return (t.includes("vct") && t.includes(teamTag)) || t.includes(bundleName.toLowerCase());
-    }
-    return t.includes(bundleName.toLowerCase()) || (cleanName.length >= 4 && t.includes(cleanName.toLowerCase()));
-  };
-
-  const matchedSkins = allSkins
-    .filter(s => matchFn(s.displayName) && (s.chromas?.[0]?.fullRender || s.displayIcon))
-    .slice(0, 16);
-
-  const accessories: BundleAccessory[] = [];
-
-  allBuddies.filter(b => matchFn(b.displayName)).slice(0, 8).forEach(b => {
-    accessories.push({
-      uuid: b.uuid,
-      displayName: b.displayName,
-      displayIcon: b.displayIcon,
-      type: "Gun Buddy",
-      href: "/buddies"
-    });
-  });
-
-  allCards.filter(c => matchFn(c.displayName)).slice(0, 8).forEach(c => {
-    accessories.push({
-      uuid: c.uuid,
-      displayName: c.displayName,
-      displayIcon: c.largeArt ?? c.displayIcon,
-      type: "Player Card",
-      href: "/playercards"
-    });
-  });
-
-  allSprays.filter(sp => matchFn(sp.displayName)).slice(0, 8).forEach(sp => {
-    accessories.push({
-      uuid: sp.uuid,
-      displayName: sp.displayName,
-      displayIcon: sp.fullTransparentIcon ?? sp.displayIcon,
-      type: "Spray",
-      href: "/sprays"
-    });
+  const resolved = resolveBundleItems(bundleName, {
+    skins: allSkins,
+    buddies: allBuddies,
+    cards: allCards,
+    sprays: allSprays,
   });
 
   let totalCost = 0;
-  matchedSkins.forEach(s => {
+  resolved.skins.forEach(s => {
     const tier = CONTENT_TIER_MAP[s.contentTierUuid ?? ""];
-    totalCost += tier?.price ?? 1775;
+    totalCost += tier?.price ?? DEFAULT_SKIN_PRICE;
   });
 
   return {
-    skins: matchedSkins,
-    accessories,
+    skins: resolved.skins as unknown as ValorantSkin[],
+    accessories: resolved.accessories as unknown as BundleAccessory[],
     totalCost
   };
 }
@@ -175,7 +135,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Only claim "included skins" when we can actually enumerate them.
   const { skins: previewSkins, accessories: previewAccessories } = await getBundleItems(bundle.displayName);
-  const hasItems = previewSkins.length > 0 || previewAccessories.length > 0;
+  const hasItems = isBundlePopulated({
+    skins: previewSkins,
+    accessories: previewAccessories,
+  });
 
   const pageTitle = hasItems
     ? `${bundle.displayName} Bundle: Price, Included Skins & Overview | VloPedia`

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 import { valorantDb } from "@/lib/valorant-db";
 import { guidesDb } from "@/lib/guides-db";
+import { resolveBundleItems, isBundlePopulated } from "@/lib/bundle-items";
 import loreData from "@/data/lore-database.json";
 
 export const dynamic = "force-static";
@@ -29,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 1. Static high-priority routes
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: base,                          lastModified: now, changeFrequency: "daily",   priority: 1.0 },
+    { url: `${base}/`,                         lastModified: now, changeFrequency: "daily",   priority: 1.0 },
     { url: `${base}/agents`,              lastModified: now, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${base}/weapons`,             lastModified: now, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${base}/maps`,                lastModified: now, changeFrequency: "weekly",  priority: 0.9 },
@@ -201,17 +202,56 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
      priority:        0.8,
    }));
 
-  // 12. Dynamic bundle pages (only valid named bundles)
+  // 12. Dynamic bundle pages.
+  // Bundles whose contents cannot be resolved are marked noindex by the bundle
+  // route, so they must not be submitted here.
   const bundleSlugs = await fetchSlugs<{ uuid: string; displayName?: string }>(
     "https://valorant-api.com/v1/bundles",
     b => (b.displayName && b.displayName.trim().toLowerCase() !== "null" ? b.uuid : "")
   );
-  const bundleRoutes: MetadataRoute.Sitemap = bundleSlugs.map(slug => ({
-    url:             `${base}/bundles/${slug}`,
-    lastModified:    now,
-    changeFrequency: "weekly",
-    priority:        0.7,
-  }));
+
+  const bundleRoutes: MetadataRoute.Sitemap = [];
+  if (bundleSlugs.length > 0) {
+    const [allBundles, allSkins, allBuddies, allCards, allSprays] = await Promise.all([
+      fetch("https://valorant-api.com/v1/bundles", { next: { revalidate: 3600 } })
+        .then(r => (r.ok ? r.json() : { data: [] }))
+        .then(j => j.data ?? [])
+        .catch(() => []),
+      fetch("https://valorant-api.com/v1/weapons/skins", { next: { revalidate: 3600 } })
+        .then(r => (r.ok ? r.json() : { data: [] }))
+        .then(j => j.data ?? [])
+        .catch(() => []),
+      fetch("https://valorant-api.com/v1/buddies", { next: { revalidate: 3600 } })
+        .then(r => (r.ok ? r.json() : { data: [] }))
+        .then(j => j.data ?? [])
+        .catch(() => []),
+      fetch("https://valorant-api.com/v1/playercards", { next: { revalidate: 3600 } })
+        .then(r => (r.ok ? r.json() : { data: [] }))
+        .then(j => j.data ?? [])
+        .catch(() => []),
+      fetch("https://valorant-api.com/v1/sprays", { next: { revalidate: 3600 } })
+        .then(r => (r.ok ? r.json() : { data: [] }))
+        .then(j => j.data ?? [])
+        .catch(() => []),
+    ]);
+
+    for (const b of allBundles) {
+      if (!b?.displayName || !bundleSlugs.includes(b.uuid)) continue;
+      const payload = resolveBundleItems(b.displayName, {
+        skins: allSkins,
+        buddies: allBuddies,
+        cards: allCards,
+        sprays: allSprays,
+      });
+      if (!isBundlePopulated(payload)) continue;
+      bundleRoutes.push({
+        url: `${base}/bundles/${b.uuid}`,
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 0.7,
+      });
+    }
+  }
 
   // 13. Dynamic flex pages (excluding 'none' expression)
   const flexSlugs = await fetchSlugs<{ uuid: string; displayName: string }>(
