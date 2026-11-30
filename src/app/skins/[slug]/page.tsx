@@ -24,7 +24,7 @@ const API = "https://valorant-api.com/v1";
 const WEAPON_SLUGS = [
   "vandal","phantom","operator","spectre","ghost","classic","sheriff",
   "frenzy","shorty","stinger","bucky","judge","bulldog","guardian",
-  "marshal","ares","odin","outlaw","warden","bandit","melee","karambit"
+  "marshal","ares","odin","outlaw","warden","bandit","melee"
 ];
 
 function slugify(text: string): string {
@@ -95,7 +95,10 @@ export async function getAllSkins(): Promise<ValorantSkin[]> {
         return [];
       }
       const json = await res.json();
-      return json.data ?? [];
+      const data: ValorantSkin[] = json.data ?? [];
+      // "Random Favorite Skin" is a storefront UI entry, not a real cosmetic.
+      // Filtering here keeps it out of the index, collections, and all listings.
+      return data.filter(s => s.displayName !== "Random Favorite Skin");
     } catch {
       skinsCache = null;
       return [];

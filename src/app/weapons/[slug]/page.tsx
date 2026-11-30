@@ -106,28 +106,31 @@ export default async function WeaponDetailPage({ params }: Props) {
       skins: [],
     }));
 
-  // Sanitize weapon skins: WeaponDetail only needs first chroma & basic skin metadata for SkinCard
+  // Sanitize weapon skins: WeaponDetail only needs first chroma & basic skin metadata for SkinCard.
+  // "Random Favorite Skin" is a storefront UI entry, not a real cosmetic.
   const sanitizedWeapon: ValorantWeapon = {
     ...weapon,
-    skins: (weapon.skins || []).map(s => ({
-      uuid: s.uuid,
-      displayName: s.displayName,
-      themeUuid: s.themeUuid,
-      contentTierUuid: s.contentTierUuid,
-      displayIcon: s.displayIcon,
-      wallpaper: null,
-      assetPath: "",
-      chromas: s.chromas && s.chromas.length > 0 ? [{
-        uuid: s.chromas[0].uuid,
-        displayName: s.chromas[0].displayName,
-        displayIcon: s.chromas[0].displayIcon,
-        fullRender: s.chromas[0].fullRender,
-        swatch: null,
-        streamedVideo: null,
+    skins: (weapon.skins || [])
+      .filter(s => s.displayName !== "Random Favorite Skin")
+      .map(s => ({
+        uuid: s.uuid,
+        displayName: s.displayName,
+        themeUuid: s.themeUuid,
+        contentTierUuid: s.contentTierUuid,
+        displayIcon: s.displayIcon,
+        wallpaper: null,
         assetPath: "",
-      }] : [],
-      levels: [],
-    })),
+        chromas: s.chromas && s.chromas.length > 0 ? [{
+          uuid: s.chromas[0].uuid,
+          displayName: s.chromas[0].displayName,
+          displayIcon: s.chromas[0].displayIcon,
+          fullRender: s.chromas[0].fullRender,
+          swatch: null,
+          streamedVideo: null,
+          assetPath: "",
+        }] : [],
+        levels: [],
+      })),
   };
 
   const jsonLd = {

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { getAgentKnowledgeNode } from "@/lib/knowledge-graph";
+import { slugify } from "@/lib/utils";
 
 const MAPS = ["Ascent", "Bind", "Haven", "Sunset", "Lotus", "Split", "Icebox", "Breeze", "Abyss", "Fracture"];
 const AGENTS = ["Jett", "Omen", "Sova", "Raze", "Cypher", "Killjoy", "Reyna", "Clove", "Viper", "Fade", "Gekko", "KAY/O", "Breach", "Neon", "Yoru", "Iso", "Vyse", "Sage", "Hush"];
@@ -449,7 +450,7 @@ Recommended Comp: ${mapComp.comp.join(" / ")} (${mapComp.synergy}% Synergy)`;
                   <div key={agentName} className="flex items-center justify-between p-2.5 border border-[rgba(236,232,225,0.04)] bg-[#08111A]">
                     <span className="font-sans text-xs font-bold text-white">{agentName}</span>
                     <Link
-                      href={`/agents/${agentName.toLowerCase()}`}
+                      href={`/agents/${slugify(agentName)}`}
                       className="font-mono text-[10px] text-muted hover:text-primary transition-colors"
                     >
                       Dossier →

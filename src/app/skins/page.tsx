@@ -60,6 +60,7 @@ async function fetchSkins(): Promise<FlatSkin[]> {
     const raw: ValorantSkin[] = j.data ?? [];
     return raw
       .filter(s => !s.displayName.toLowerCase().startsWith("standard"))
+      .filter(s => s.displayName !== "Random Favorite Skin")
       .map(s => {
         const tierInfo = CONTENT_TIER_MAP[s.contentTierUuid ?? ""];
         return {
